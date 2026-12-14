@@ -1,12 +1,14 @@
 # Word Fighter
 
-[![Deploy to GitHub Pages](https://github.com/Flatoupix/word-fighter/actions/workflows/deploy.yml/badge.svg)](https://github.com/Flatoupix/word-fighter/actions/workflows/deploy.yml)
+[Play the browser version](https://flatoupix.github.io/word-fighter/) · [Changelog](CHANGELOG.md)
 
-#### The game is about entering a series of words and scoring as many points as possible.
+Build a chain of French words against the clock. A short palindrome can be worth more than a long word when it also triggers a sequence bonus. Try Solo Rush for a timed round or Cyber Duel to play against the computer.
+
+The playable prototype uses Vue 3, Vite and Tailwind CSS. Supabase supports the online experiment. The split between human and AI implementation is undocumented.
 
 Current version: 0.8.0
 
-## Current Game
+## Word chains
 
 ---
 
@@ -19,7 +21,7 @@ Current version: 0.8.0
 
 ---
 
-## Rules and Scoring (Reference)
+## Original scoring reference
 
 ---
 
@@ -29,11 +31,11 @@ Current version: 0.8.0
 - The player enters a word; it is validated via a local rule (mock).
 - If the word is valid, it appears in the list and is "typed" with animated letters.
 - The score is added to the player or the computer depending on the turn.
-- No end condition in the current state (continuous play).
+- The original design used continuous play. The arcade menu now offers timed rounds.
 
 ### Score Calculation
 
-- Letter points based on `src/assets/scrabble.json` (English distribution/values).
+- Letter points based on `src/assets/words/scrabble.json` (English distribution/values).
 - Palindrome bonus: +10 if the word equals its reverse.
 - Anagram bonus: +5 if the word uses the same letters as the previous word.
 - Double-letter bonus: +2 per consecutive double-letter occurrence.
@@ -106,7 +108,9 @@ Entry
 
 ## Dev (Vite + Tailwind)
 
-- `yarn install`
+Use Yarn Classic as pinned in `package.json`. Check a timed Solo Rush round and a Cyber Duel manually. No automated test script is defined.
+
+- `yarn install --frozen-lockfile`
 - `yarn dev`
 - `yarn build`
 - `yarn preview`
@@ -116,7 +120,7 @@ Entry
 ## Online Prototype (Supabase)
 
 1) Create a Supabase project and run `supabase/schema.sql` in the SQL editor.
-2) Copy `.env.example` to `.env` and set:
+2) Use a local `.env.local` with your own project’s client settings:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 3) Start the app and choose Online mode (players are prompted for a name when they join via a room link).
